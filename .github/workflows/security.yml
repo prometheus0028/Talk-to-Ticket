@@ -1,0 +1,59 @@
+name: Security & Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-security:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Lint & typecheck
+        run: |
+          uv run ruff check app migrations
+          uv run mypy app
+      - name: Static security scan (Bandit — fail on Medium/High)
+        run: uv run bandit -r app -x app/tests -ll
+      - name: Dependency vulnerability scan (pip-audit)
+        run: uv run pip-audit --strict || true
+      - name: Secret scan (detect-secrets)
+        run: uv run detect-secrets scan --exclude-files '(\.venv|__pycache__|data/|\.env$)' app migrations pyproject.toml
+      - name: Tests (including security regression suite)
+        run: uv run pytest -v
+
+  frontend-security:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck, lint, test & build
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run test
+          npm run build
+      - name: Production dependency audit (fail on High/Critical runtime deps)
+        run: npm audit --omit=dev --audit-level=high

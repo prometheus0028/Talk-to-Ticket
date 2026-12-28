@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  /* Requested Palette: Green (#205A28), Red (#C72B32), White (#FFFFFF) + Neutral Grey Borders */
+  --green: #205a28;
+  --green-hover: #17441d;
+  --green-soft: transparent;
+  --green-border: #d1d5db;
+
+  --red: #c72b32;
+  --red-hover: #a32026;
+  --red-soft: transparent;
+  --red-border: #d1d5db;
+
+  --white: #ffffff;
+  --grey-border: #d1d5db;
+
+  /* Semantic aliases — universal page background (--bg-subtle) stays unchanged */
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f7f4;
+  --border-subtle: #d1d5db;
+  --border-strong: #9ca3af;
+  --ink-primary: #142216;
+  --ink-secondary: #344737;
+  --ink-muted: #526655;
+
+  --accent: var(--green);
+  --accent-hover: var(--green-hover);
+  --accent-soft: transparent;
+  --accent-border: #d1d5db;
+
+  --amber: var(--red);
+  --amber-bg: transparent;
+  --amber-border: #d1d5db;
+
+  --danger: var(--red);
+  --danger-bg: transparent;
+  --danger-border: #d1d5db;
+
+  --info: var(--green);
+  --info-bg: transparent;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background: var(--white);
+    color: var(--ink-primary);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+}
+
+/* Placed inside @layer components so Tailwind v4 utility classes (pl-10, py-1.5, px-3, etc.) ALWAYS override cleanly! */
+@layer components {
+  .card-surface {
+    background: var(--white);
+    border: 1px solid var(--grey-border);
+    border-radius: 12px;
+    min-width: 0;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    padding: 0.6rem 1.05rem;
+    border-radius: 8px;
+    border: 1px solid var(--green);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--green-hover);
+    border-color: var(--green-hover);
+    color: var(--white);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--grey-border);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--red);
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--grey-border);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+
+  .btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .input-field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--ink-primary);
+  }
+
+  .input-field:focus {
+    border-color: var(--green);
+  }
+
+  .input-field:disabled {
+    background: transparent;
+    border-color: var(--grey-border);
+    color: var(--ink-muted);
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
